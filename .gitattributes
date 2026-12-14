@@ -3,4 +3,14 @@
 # Match the format emitted by go mod tidy on every platform.
 /go.mod text eol=lf
 /go.sum text eol=lf
+# gofmt (scripts/verify.sh, CI) and Biome (web/biome.json, "lineEnding": "lf")
+# both report a CRLF file as unformatted. With core.autocrlf=true on Windows
+# every checkout turns these files into CRLF, so pin them to LF. Every committed
+# blob below is already LF, so this needs no renormalize commit.
+*.go           text eol=lf
+web/**/*.ts    text eol=lf
+web/**/*.tsx   text eol=lf
+web/**/*.mjs   text eol=lf
+web/**/*.css   text eol=lf
+web/**/*.json  text eol=lf
 skills/edr-bypass-re/ export-ignore
