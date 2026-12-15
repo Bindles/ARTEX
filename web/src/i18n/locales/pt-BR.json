@@ -2943,5 +2943,11 @@
   "Last completed pass: {time}": "Última execução concluída: {time}",
   "Configure an available LLM profile to run Dreamer.": "Configure um perfil LLM disponível para executar o Dreamer.",
   "The last attempt did not complete. It will retry within the normal limits.": "A última tentativa não foi concluída. Uma nova tentativa respeitará os limites normais.",
-  "View Dreamer candidates": "Ver candidatos do Dreamer"
+  "View Dreamer candidates": "Ver candidatos do Dreamer",
+  "Archive vulnerability": "Arquivar vulnerabilidade",
+  "Archive this vulnerability?": "Arquivar esta vulnerabilidade?",
+  "\"{name}\" will be hidden from the default findings list. Its evidence is kept; restore it anytime from the Archived view.": "\"{name}\" ficará oculto na lista padrão de constatações. As evidências são mantidas; restaure-o a qualquer momento na visualização Arquivadas.",
+  "Vulnerability archived": "Vulnerabilidade arquivada",
+  "Restore this vulnerability": "Restaurar esta vulnerabilidade",
+  "Vulnerability restored": "Vulnerabilidade restaurada"
 }

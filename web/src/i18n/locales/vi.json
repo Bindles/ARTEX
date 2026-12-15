@@ -2943,5 +2943,11 @@
   "Last completed pass: {time}": "Lần xử lý hoàn tất gần nhất: {time}",
   "Configure an available LLM profile to run Dreamer.": "Hãy cấu hình một hồ sơ LLM khả dụng để chạy Dreamer.",
   "The last attempt did not complete. It will retry within the normal limits.": "Lần thử gần nhất chưa hoàn tất. Hệ thống sẽ thử lại trong giới hạn thông thường.",
-  "View Dreamer candidates": "Xem nội dung đề xuất của Dreamer"
+  "View Dreamer candidates": "Xem nội dung đề xuất của Dreamer",
+  "Archive vulnerability": "Lưu trữ lỗ hổng",
+  "Archive this vulnerability?": "Lưu trữ lỗ hổng này?",
+  "\"{name}\" will be hidden from the default findings list. Its evidence is kept; restore it anytime from the Archived view.": "\"{name}\" sẽ bị ẩn khỏi danh sách phát hiện mặc định. Bằng chứng được giữ lại; bạn có thể khôi phục bất cứ lúc nào từ mục Đã lưu trữ.",
+  "Vulnerability archived": "Đã lưu trữ lỗ hổng",
+  "Restore this vulnerability": "Khôi phục lỗ hổng này",
+  "Vulnerability restored": "Đã khôi phục lỗ hổng"
 }

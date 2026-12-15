@@ -2943,5 +2943,11 @@
   "Last completed pass: {time}": "上次完成整理：{time}",
   "Configure an available LLM profile to run Dreamer.": "请配置可用的 LLM 以运行 Dreamer。",
   "The last attempt did not complete. It will retry within the normal limits.": "上次尝试未完成，将按常规频率和额度重试。",
-  "View Dreamer candidates": "查看 Dreamer 候选"
+  "View Dreamer candidates": "查看 Dreamer 候选",
+  "Archive vulnerability": "归档漏洞",
+  "Archive this vulnerability?": "确认归档此漏洞？",
+  "\"{name}\" will be hidden from the default findings list. Its evidence is kept; restore it anytime from the Archived view.": "“{name}”将从默认漏洞列表中隐藏。其证据会保留；您可以随时在“已归档”视图中恢复。",
+  "Vulnerability archived": "漏洞已归档",
+  "Restore this vulnerability": "恢复此漏洞",
+  "Vulnerability restored": "漏洞已恢复"
 }

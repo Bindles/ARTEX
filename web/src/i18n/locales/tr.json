@@ -2943,5 +2943,11 @@
   "Last completed pass: {time}": "Son tamamlanan işlem: {time}",
   "Configure an available LLM profile to run Dreamer.": "Dreamer’ı çalıştırmak için kullanılabilir bir LLM profili yapılandırın.",
   "The last attempt did not complete. It will retry within the normal limits.": "Son deneme tamamlanmadı. Normal sınırlar içinde yeniden denenecek.",
-  "View Dreamer candidates": "Dreamer adaylarını görüntüle"
+  "View Dreamer candidates": "Dreamer adaylarını görüntüle",
+  "Archive vulnerability": "Zafiyeti arşivle",
+  "Archive this vulnerability?": "Bu zafiyet arşivlensin mi?",
+  "\"{name}\" will be hidden from the default findings list. Its evidence is kept; restore it anytime from the Archived view.": "\"{name}\" varsayılan bulgu listesinden gizlenecek. Kanıtları korunur; Arşivlenenler görünümünden istediğiniz zaman geri yükleyebilirsiniz.",
+  "Vulnerability archived": "Zafiyet arşivlendi",
+  "Restore this vulnerability": "Bu zafiyeti geri yükle",
+  "Vulnerability restored": "Zafiyet geri yüklendi"
 }
