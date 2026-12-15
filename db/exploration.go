@@ -1419,6 +1419,22 @@ WHERE id=$1 AND exploration_id=$2 AND kind='intent' AND state='paused'`, id, s.e
 func (s *ExplorationStore) HeartbeatIntentClaim(id int64, token string) error {
 	res, err := s.db.Exec(`UPDATE exploration_nodes SET last_heartbeat_at=now()
 WHERE id=$1 AND exploration_id=$2 AND kind='intent' AND state='running' AND unclaim_token=$3`, id, s.expID, token)
+	return heartbeatIntentClaimResult(id, res, err)
+}
+
+// HeartbeatIntentClaimWithTimeout is HeartbeatIntentClaim with a statement
+// deadline. The worker heartbeat uses it so a hung database connection fails
+// the attempt and lets the worker notice that its claim expired instead of
+// blocking the heartbeat loop forever.
+func (s *ExplorationStore) HeartbeatIntentClaimWithTimeout(id int64, token string, timeout time.Duration) error {
+	ctx, cancel := context.WithTimeout(context.Background(), timeout)
+	defer cancel()
+	res, err := s.db.ExecContext(ctx, `UPDATE exploration_nodes SET last_heartbeat_at=now()
+WHERE id=$1 AND exploration_id=$2 AND kind='intent' AND state='running' AND unclaim_token=$3`, id, s.expID, token)
+	return heartbeatIntentClaimResult(id, res, err)
+}
+
+func heartbeatIntentClaimResult(id int64, res sql.Result, err error) error {
 	if err != nil {
 		return err
 	}

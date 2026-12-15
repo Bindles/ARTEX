@@ -1335,28 +1335,49 @@ func (e *Engine) claimSweepLoop(ctx context.Context, t *Task) {
 // busy. A heartbeat rejected with db.ErrIntentClaimLost means the claim expired
 // and another worker took the intent over: the run is cancelled with
 // AbortWorkClaimLost so the stale worker stops. Any other store error is logged
-// and retried on the next tick; the claim survives until db.IntentClaimTTL
-// passes without a heartbeat. stop blocks until the heartbeat has ended.
+// and retried on the next tick. A worker that cannot get an acknowledged
+// heartbeat within db.IntentClaimTTL minus one interval must assume its claim
+// has expired and can be taken over, so it also cancels with AbortWorkClaimLost
+// instead of running tools against the target beside a new claimer. Each
+// heartbeat statement has a deadline shorter than the interval so a hung
+// database cannot block the loop. stop blocks until the heartbeat has ended.
 func startClaimHeartbeat(store *db.ExplorationStore, interval time.Duration, label string, intentID int64, token string, cancel context.CancelCauseFunc) (stop func()) {
 	quit, done := make(chan struct{}), make(chan struct{})
 	go func() {
 		defer close(done)
 		ticker := time.NewTicker(interval)
 		defer ticker.Stop()
+		lastAck := time.Now()
+		claimExpiry := db.IntentClaimTTL - interval
+		if claimExpiry <= 0 {
+			claimExpiry = db.IntentClaimTTL
+		}
+		heartbeatTimeout := interval / 2
+		if heartbeatTimeout <= 0 {
+			heartbeatTimeout = interval
+		}
 		for {
 			select {
 			case <-quit:
 				return
 			case <-ticker.C:
 			}
-			err := store.HeartbeatIntentClaim(intentID, token)
+			err := store.HeartbeatIntentClaimWithTimeout(intentID, token, heartbeatTimeout)
+			if err == nil {
+				lastAck = time.Now()
+				continue
+			}
 			if errors.Is(err, db.ErrIntentClaimLost) {
 				log.Printf("[worker %s] intent #%d heartbeat rejected, cancelling this run: %v", label, intentID, err)
 				cancel(agent.AbortWorkClaimLost)
 				return
 			}
-			if err != nil {
-				log.Printf("[worker %s] intent #%d heartbeat failed, retrying: %v", label, intentID, err)
+			missedFor := time.Since(lastAck)
+			log.Printf("[worker %s] intent #%d heartbeat failed after %s without an acknowledged heartbeat, retrying: %v", label, intentID, missedFor, err)
+			if missedFor >= claimExpiry {
+				log.Printf("[worker %s] intent #%d claim has no acknowledged heartbeat for %s (claim TTL %s); assuming the claim expired and cancelling this run", label, intentID, missedFor, db.IntentClaimTTL)
+				cancel(agent.AbortWorkClaimLost)
+				return
 			}
 		}
 	}()
