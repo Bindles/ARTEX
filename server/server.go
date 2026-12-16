@@ -74,6 +74,7 @@ type Server struct {
 	// (sharedbrowser.go); nil when turned off (-shared-browser=false).
 	browser                  *sharedBrowser
 	sharedBrowserOn          bool
+	sharedBrowserHeaded      bool
 	sharedBrowserLockTimeout time.Duration
 
 	setupMu    sync.Mutex
@@ -317,6 +318,7 @@ func New(ctx context.Context, m *Manager, skillDir string, dataDir string, keyDi
 			s.browser = newSharedBrowser(ctx, sharedBrowserConfig{
 				ProfileDir:          filepath.Join(m.dir, sharedBrowserProfileDir),
 				Priv:                s.execPriv,
+				Headed:              s.sharedBrowserHeaded,
 				OperatorLockTimeout: s.sharedBrowserLockTimeout,
 			})
 		}
