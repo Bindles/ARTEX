@@ -119,6 +119,13 @@ func marshalTemplateGoals(goals []TemplateGoal) ([]byte, error) {
 	return json.Marshal(goals)
 }
 
+// NormalizeTemplateGoals validates and trims an ordered goal list. It is the
+// exported entry point for callers that seed a task from a template or from an
+// operator-edited copy of its goals.
+func NormalizeTemplateGoals(goals []TemplateGoal) ([]TemplateGoal, error) {
+	return normalizeTemplateGoals(goals)
+}
+
 func normalizeTemplateGoals(goals []TemplateGoal) ([]TemplateGoal, error) {
 	if len(goals) > MaxTaskTemplateGoals {
 		return nil, fmt.Errorf("%w: goals exceeds %d entries", ErrTaskTemplateInvalid, MaxTaskTemplateGoals)
